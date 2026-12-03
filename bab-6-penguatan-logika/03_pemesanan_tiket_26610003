@@ -1,0 +1,54 @@
+# 1. Siapkan variabel awal dan tampilkan menu
+jumlah_total = 0
+total = 0
+
+print("=== SISTEM PEMESANAN TIKET ===")
+print("1. Reguler - Rp25000")
+print("2. Premium - Rp50000")
+print("3. VIP     - Rp75000")
+print("0. Selesai")
+
+# Gunakan while untuk meminta kode secara berulang
+while True:
+    kode = int(input("Pilih tiket: "))
+    
+    # 2. Jika kode 0, gunakan break. Tentukan harga dengan if-elif-else
+    if kode == 0:
+        break
+    elif kode == 1:
+        harga = 25000
+    elif kode == 2:
+        harga = 50000
+    elif kode == 3:
+        harga = 75000
+    else:
+        print("Kode tiket tidak valid! Silakan masukkan 0-3.")
+        continue
+
+    # 3. Masukkan jumlah tiket dan validasi minimal 1
+    jumlah = int(input("Jumlah tiket: "))
+    if jumlah < 1:
+        print("Jumlah tiket minimal 1!")
+        continue
+
+    # 4. Hitung subtotal, perbarui total, dan tampilkan subtotal
+    subtotal = harga * jumlah
+    jumlah_total += jumlah
+    total += subtotal
+    print(f"Subtotal: Rp{subtotal}")
+
+# 5. Hitung diskon setelah keluar dari perulangan while
+if total >= 150000:
+    diskon = total * 10 // 100
+else:
+    diskon = 0
+
+# 6. Hitung total bayar dan tampilkan nota pembayaran
+total_bayar = total - diskon
+
+print("\n=== NOTA PEMBAYARAN ===")
+print(f"Jumlah tiket: {jumlah_total}")
+print(f"Total pembelian: Rp{total}")
+print(f"Diskon: Rp{diskon}")
+print(f"Total bayar: Rp{total_bayar}")
+print("Program selesai.")

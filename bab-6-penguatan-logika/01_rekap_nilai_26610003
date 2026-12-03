@@ -1,0 +1,26 @@
+print("=== PROGRAM REKAP NILAI")
+n = int(input("Jumlah Data: "))
+
+if n <= 0:
+    print("Jumlah data harus lebih dari 0!!!")
+else:
+    lulus = 0
+    tidak_lulus = 0
+    total = 0
+    for i in range(1, n + 1):1
+    
+        nilai = int(input(f"Nilai ke-{i}: "))
+        total += nilai
+        if nilai >= 60:
+            lulus += 1
+            print("Status Lulus")
+        else:
+            tidak_lulus += 1
+            print("Status: Belum Lulus")
+
+print(f" ")
+print(f"=== REKAP ===")
+print(f"total semua nilai: {total}")
+print(f"jumlah lulus: {lulus}")
+print(f"jumlah tidak lulus: {tidak_lulus}")
+print("Program selesai")

@@ -1,0 +1,40 @@
+saldo = 0
+jumlah_transaksi = 0
+
+print("=== APLIKASI TABUNGAN ===")
+print("1. cek saldo")
+print("2. tambah saldo")
+print("3. tarik saldo")
+print("0. keluar")
+while True:
+    pilihan = int(input("pilih menu: "))
+    if pilihan == 0:
+        break
+    elif pilihan == 1:
+        print(f"Saldo saat ini: Rp{saldo}")
+    elif pilihan == 2:
+        nominal = int(input("Masukkan nominal setor: Rp "))
+        if nominal > 0:
+            saldo += nominal
+            jumlah_transaksi += 1
+            print(f"Berhasil menyetor Rp {nominal}. Saldo baru: Rp {saldo}")
+        else:
+            print("Nominal setor harus lebih dari Rp 0!!!")
+    elif pilihan == 3:
+        nominal = int(input("Masukkan nominal tarik: Rp "))
+        if nominal <= 0:
+            print("Nominal tarik harus lebih dari Rp 0!!!")
+        elif nominal > saldo:
+            print("saldo tidak mencukupi!!")
+        else:
+            saldo -= nominal
+            jumlah_transaksi += 1
+            print(f"Berhasil menarik Rp {nominal}. Sisa saldo anda: Rp {saldo}")
+    else:
+        print("pilihan tidak tersedia!")
+        continue
+
+print("=== REKAP TRANSAKSI ===")
+print(f"Total transaksi berhasil: {jumlah_transaksi}")
+print(f"Saldo terakhir: Rp {saldo}")
+print("Program selesai")
